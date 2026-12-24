@@ -213,7 +213,12 @@ footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;
 #lb.on{display:grid}
 #lb .bx{display:grid;justify-items:center;gap:18px;max-width:100%;animation:pop .45s cubic-bezier(.2,.9,.2,1)}
 @keyframes pop{from{opacity:0;transform:scale(.94)}}
-#lbm{border-radius:20px;overflow:hidden;background:#000;max-width:92vw}
+#lbm{border-radius:20px;overflow:hidden;background:#000;max-width:92vw;position:relative}
+img,video,canvas{-webkit-user-drag:none;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none}
+.tile .m::after,#lbm::after{content:"© framesbyburhan.com";position:absolute;left:12px;bottom:10px;font:500 11px Inter,sans-serif;letter-spacing:.04em;color:rgba(255,255,255,.55);text-shadow:0 1px 3px rgba(0,0,0,.5);pointer-events:none;z-index:2}
+#lbm::after{font-size:13px;left:16px;bottom:14px}
+#lbm.l::after,#lbm.p::after{bottom:auto;top:14px}
+body.shield main,body.shield header,body.shield section,body.shield #lb,body.shield #gl{filter:blur(24px)!important}
 #lbm.l{width:min(1100px,92vw);aspect-ratio:16/9;max-height:74vh}
 #lbm.p{height:min(78vh,760px);aspect-ratio:9/16}
 #lbm.i{max-height:76vh}
@@ -433,7 +438,7 @@ function paint(c){const d=Math.min(2,devicePixelRatio||1),w=c.width=c.clientWidt
 
 /* ---------- build sections ---------- */
 const play='<span class="pl" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M6 3l15 9-15 9z"/></svg></span>';
-const media=o=>o.src?(o.poster||/\.(mp4|webm|mov)$/i.test(o.src)?`<video src="${esc(o.src)}"${o.poster?` poster="${esc(o.poster)}"`:''} muted loop playsinline preload="metadata"></video>`:`<img src="${esc(o.src)}" alt="" loading="lazy">`):`<canvas data-p="${o.p}"></canvas>`;
+const media=o=>o.src?(o.poster||/\.(mp4|webm|mov)$/i.test(o.src)?`<video src="${esc(o.src)}"${o.poster?` poster="${esc(o.poster)}"`:''} muted loop playsinline disablepictureinpicture controlslist="nodownload" preload="metadata"></video>`:`<img src="${esc(o.src)}" alt="" loading="lazy">`):`<canvas data-p="${o.p}"></canvas>`;
 const tile=(g,o,i)=>{const im=G[g].kind==='i';return `<button class="tile" data-g="${g}" data-i="${i}" data-cur="${im?'View':'Play'}" aria-label="Open ${esc(o.t)}"><div class="m"${im?` style="aspect-ratio:${o.a||1}"`:''}>${media(o)}${im?`<div class="cap"><b>${esc(o.t)}</b><small>${esc(o.d)}</small></div>`:play}</div>${im?'':`<b>${esc(o.t)}</b><small>${esc(o.d)}</small>`}</button>`};
 ['cl','cp','cr','al','ap'].forEach(g=>{const s=G[g];$('g-'+g).innerHTML=`<div class="sub rv"><h3><i class="${s.k}"></i>${s.name}</h3><div class="arw"><button data-r="r-${g}" data-d="-1" aria-label="Previous in ${s.name}">←</button><button data-r="r-${g}" data-d="1" aria-label="Next in ${s.name}">→</button></div></div><div class="rail ${s.k}" id="r-${g}" tabindex="0" aria-label="${s.name}">${s.items.map((o,i)=>tile(g,o,i)).join('')}</div>`});
 $('wgal').innerHTML=`<div class="sub rv"><p class="swp">Swipe or use the arrows to see all ${G.wd.items.length} photos</p><div class="arw"><button data-r="r-wd" data-d="-1" aria-label="Previous wedding photo">←</button><button data-r="r-wd" data-d="1" aria-label="Next wedding photo">→</button></div></div><div class="rail b" id="r-wd" tabindex="0" aria-label="Wedding photos">${G.wd.items.map((o,i)=>tile('wd',o,i)).join('')}</div>`;
@@ -555,7 +560,7 @@ document.querySelectorAll('.rail').forEach(r=>{[...r.children].forEach((t,i)=>t.
 /* ---------- viewer: one group at a time, with previous and next ---------- */
 const lb=$('lb');let lastF=null,cg='',ci=0;
 const show=()=>{const s=G[cg],o=s.items[ci],m=$('lbm');m.className=s.kind==='i'?'i':s.k;
- if(o.src&&s.kind==='v')m.innerHTML=`<video src="${esc(o.src)}"${o.poster?` poster="${esc(o.poster)}"`:''} controls autoplay playsinline></video>`;
+ if(o.src&&s.kind==='v')m.innerHTML=`<video src="${esc(o.src)}"${o.poster?` poster="${esc(o.poster)}"`:''} controls autoplay playsinline disablepictureinpicture disableremoteplayback controlslist="nodownload noplaybackrate"></video>`;
  else if(o.src)m.innerHTML=`<img src="${esc(o.src)}" alt="${esc(o.t)}">`;
  else{const w=s.k==='l'?1100:s.k==='p'?430:Math.round(620*(o.a||1));const h=s.k==='l'?619:s.k==='p'?764:620;m.innerHTML=`<canvas data-p="${o.p}" width="${w}" height="${h}" style="aspect-ratio:${w}/${h}"></canvas>`;const c=m.firstChild;P[o.p](c.getContext('2d'),w,h)}
  $('lbt').textContent=o.t;$('lbd').textContent=o.d+(o.src?'':' (sample)')};
@@ -566,6 +571,17 @@ document.querySelectorAll('.tile').forEach(t=>t.addEventListener('click',()=>ope
 $('lbp').addEventListener('click',()=>step(-1));$('lbn').addEventListener('click',()=>step(1));$('lbx').addEventListener('click',closeLb);
 lb.addEventListener('click',e=>{if(e.target===lb||e.target.classList.contains('bx'))closeLb()});
 addEventListener('keydown',e=>{if(!lb.classList.contains('on'))return;if(e.key==='Escape')closeLb();if(e.key==='ArrowRight')step(1);if(e.key==='ArrowLeft')step(-1)});
+
+/* protect photos and videos: no right-click save, no dragging, no save shortcut, blur on screenshot keys */
+{const media=e=>e.target.closest&&e.target.closest('img,video,canvas,.tile,#lbm,.card');
+ addEventListener('contextmenu',e=>{if(media(e))e.preventDefault()});
+ addEventListener('dragstart',e=>{if(media(e))e.preventDefault()});
+ let t;const shield=()=>{document.body.classList.add('shield');clearTimeout(t);t=setTimeout(()=>document.body.classList.remove('shield'),1500)};
+ addEventListener('keydown',e=>{const k=(e.key||'').toLowerCase(),mod=e.metaKey||e.ctrlKey;
+  if(mod&&(k==='s'||k==='p')){e.preventDefault();shield()}
+  if(k==='printscreen'||(e.metaKey&&e.shiftKey&&['3','4','5','s'].includes(k))){shield();try{navigator.clipboard&&navigator.clipboard.writeText('').catch(()=>{})}catch(_){}}});
+ addEventListener('keyup',e=>{if((e.key||'').toLowerCase()==='printscreen')shield()});
+ addEventListener('beforeprint',()=>document.body.classList.add('shield'));addEventListener('afterprint',()=>document.body.classList.remove('shield'))}
 
 /* form */
 {const upd=()=>{const n=$('fn').value.trim(),em=$('fe').value.trim(),m=$('fm').value.trim(),t=`Hi Burhan,${m?'\n\n'+m:''}${n||em?'\n\n'+[n,em].filter(Boolean).join(' · '):''}`;
