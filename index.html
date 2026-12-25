@@ -16,8 +16,8 @@
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..900&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
 <style>
-:root{color-scheme:light;--bg:#fff;--bg2:#fbf6f2;--ink:#121212;--mute:#5c5652;--or:#ff5b00;--or2:#d64a00;--card:#faf7f4;--line:rgba(18,18,18,.12);--disp:'Archivo',system-ui,sans-serif}
-:root[data-theme]{color-scheme:light}
+:root{color-scheme:dark;--bg:#04060a;--bg2:#08111d;--ink:#e9edf2;--mute:rgba(233,237,242,.64);--or:#9fd3ff;--or2:#9fd3ff;--card:rgba(255,255,255,.05);--line:rgba(159,211,255,.16);--disp:'Archivo',system-ui,sans-serif}
+:root[data-theme]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
 html{scroll-padding-top:72px}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip;-webkit-font-smoothing:antialiased}
@@ -233,6 +233,56 @@ body.shield main,body.shield header,body.shield section,body.shield #lb,body.shi
 #lb .ctl button:hover{background:var(--or);border-color:var(--or)}
 #lb .ctl #lbx{width:auto;padding:0 20px;border-radius:99px;font-size:15px;font-weight:600}
 
+
+
+/* about me (first section) */
+.mewrap{display:grid;grid-template-columns:minmax(0,.85fr) minmax(0,1.15fr);gap:clamp(30px,5vw,70px);align-items:center}
+.mepic .frame{position:relative;aspect-ratio:4/5;border-radius:22px;overflow:hidden;background:radial-gradient(70% 60% at 50% 40%,rgba(26,120,194,.55),rgba(13,74,126,.15) 60%,#060b13);box-shadow:0 50px 90px -40px rgba(0,0,0,.9),inset 0 0 0 1px rgba(159,211,255,.14)}
+.mepic .frame::before{content:"";position:absolute;left:-30%;top:-20%;width:90%;aspect-ratio:1;border-radius:50%;background:#c4161c;opacity:.85;z-index:0}
+.mepic img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:1}
+.mepic .ph{position:absolute;inset:auto 0 46%;text-align:center;font-size:13px;font-weight:600;letter-spacing:.12em;text-transform:uppercase;color:rgba(233,237,242,.55);z-index:0}
+.mh{font-family:var(--disp);font-size:20px;font-weight:800;font-stretch:110%;margin:22px 0 10px;background:linear-gradient(180deg,#f4f6f9,#a2a9b2);-webkit-background-clip:text;background-clip:text;color:transparent}
+.mp{margin:0;color:var(--mute);font-size:16.5px;max-width:36em}
+.skills,.does{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:10px}
+.skills{gap:12px}
+.sk{width:58px;height:58px;border-radius:14px;display:grid;place-items:center;font-weight:700;font-size:21px;letter-spacing:-.02em;border:1px solid rgba(255,255,255,.1);box-shadow:0 14px 26px -14px rgba(0,0,0,.8);transition:transform .3s}
+.sk:hover{transform:translateY(-3px)}
+/* name highlight when the photo section comes in */
+.me .nm{display:inline-block;position:relative;background:linear-gradient(100deg,#9aa1aa 0%,#eef2f6 35%,#9fd3ff 50%,#eef2f6 65%,#9aa1aa 100%);background-size:260% 100%;background-position:100% 0;-webkit-background-clip:text;background-clip:text;color:transparent}
+.me .nm::after{content:"";position:absolute;left:2px;bottom:-.06em;height:.07em;width:0;border-radius:99px;background:linear-gradient(90deg,#9fd3ff,#c4161c);box-shadow:0 0 18px rgba(159,211,255,.6);transition:width 1.1s cubic-bezier(.2,.9,.2,1) .5s}
+.me .hd.in .nm{animation:nmshine 1.8s .35s cubic-bezier(.3,.7,.2,1) forwards,nmglow 2.4s .35s ease-out}
+.me .hd.in .nm::after{width:calc(100% - 4px)}
+@keyframes nmshine{to{background-position:0 0}}
+@keyframes nmglow{0%{filter:drop-shadow(0 0 0 rgba(159,211,255,0))}35%{filter:drop-shadow(0 0 22px rgba(159,211,255,.55))}100%{filter:drop-shadow(0 0 0 rgba(159,211,255,0))}}
+.does li{padding:9px 16px;border-radius:99px;border:1px solid var(--line);font-size:14px;background:rgba(159,211,255,.06)}
+@media(max-width:820px){.mewrap{grid-template-columns:1fr}.mepic{max-width:420px;margin:0 auto;width:100%}}
+/* navy, silver and sky-blue theme */
+body{background:#04060a;background-image:radial-gradient(1px 1px at 12% 18%,rgba(255,255,255,.35),transparent),radial-gradient(1px 1px at 72% 8%,rgba(255,255,255,.25),transparent),radial-gradient(1px 1px at 40% 62%,rgba(255,255,255,.2),transparent),radial-gradient(1px 1px at 88% 44%,rgba(255,255,255,.3),transparent),radial-gradient(1px 1px at 22% 86%,rgba(255,255,255,.25),transparent),radial-gradient(90% 60% at 100% 0%,rgba(13,74,126,.45),transparent 60%),radial-gradient(70% 60% at 0% 100%,rgba(13,74,126,.3),transparent 60%);background-attachment:fixed}
+#ld{background:#04060a}
+nav.on{background:rgba(4,6,10,.82);border-bottom-color:rgba(159,211,255,.12)}
+nav.dk{background:rgba(2,5,10,.9)}
+.logo i{background:conic-gradient(#9fd3ff,#c4161c,#fff,#9fd3ff)}
+#cur{color:#04101c}
+.btn{color:#04101c}.btn.g{color:var(--ink)}
+.btn:hover,nav.dk .btn:hover{background:#fff;color:#04101c}
+.badge b{color:#04101c}
+.hero .glow{background:radial-gradient(55% 55% at 55% 45%,rgba(13,74,126,.5),transparent 70%)}
+.mq{background:#c4161c}
+.ct h2{color:#eef1f5}
+.hd h2{background:linear-gradient(180deg,#f4f6f9 0%,#9aa1aa 100%);-webkit-background-clip:text;background-clip:text;color:transparent}
+.hd h2 em{color:var(--or)}
+.ai{background:radial-gradient(90% 120% at 100% 0%,rgba(13,74,126,.7),transparent 55%),#02050a}
+.mv{background:#c4161c;color:#fff;--mute:rgba(255,255,255,.84);--line:rgba(255,255,255,.3)}
+.mv .hd h2{background:none;color:#fff}.mv .hd h2 em{color:#04060a}.mv mark{color:#fff;font-weight:600}.mv .hd .kick{color:#ffd6d8}
+.mv .arw button:hover{background:#fff;border-color:#fff;color:#c4161c}
+.wd{background:transparent}
+.tile .pl{background:#fff}.tile .pl svg{fill:#0d4a7e}
+.tile:hover .pl{background:var(--or)}.tile:hover .pl svg{fill:#04101c}
+.arw button:hover,.tools span:hover{color:#04101c}
+.pr div::before{background:#04060a}
+input,textarea{background:rgba(255,255,255,.05)}
+.ct .orb{background:radial-gradient(circle,rgba(13,74,126,.6),transparent 65%)}
+#lb{background:rgba(2,5,10,.95)}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}.rv,.rail .tile{opacity:1;transform:none;filter:none}}
 </style>
 </head>
@@ -258,6 +308,19 @@ body.shield main,body.shield header,body.shield section,body.shield #lb,body.shi
 </header>
 
 <div class="mq" aria-hidden="true"><div id="mq"></div></div>
+
+<section class="sec me" id="about"><div class="wrap">
+  <div class="mewrap">
+    <div class="mepic rv"><div class="frame"><img id="mephoto" src="media/me.jpg" alt="Burhan" onerror="this.remove()"><span class="ph">Your photo goes here</span></div></div>
+    <div class="metx">
+      <div class="hd rv" style="margin-bottom:38px"><h2><span class="kick">Hello, I am</span><span class="nm">Burhan</span></h2></div>
+      <div class="rv"><h3 class="mh">About me</h3>
+        <p class="mp">I'm a photographer, videographer and AI artist. By day I shoot and edit for a marketing company; the rest of the time I experiment. I like work that feels <mark>cinematic</mark>, whether it starts on a camera or in an AI tool. Real footage, generated shots, motion graphics and sound all meet in the edit.</p></div>
+      <div class="rv"><h3 class="mh">Software skills</h3><ul class="skills" id="skills"></ul></div>
+      <div class="rv"><h3 class="mh">What I do</h3><ul class="does"><li>Corporate &amp; event films</li><li>Reels &amp; talking heads</li><li>Wedding films &amp; photos</li><li>AI films &amp; AI ads</li><li>Music videos</li></ul></div>
+    </div>
+  </div>
+</div></section>
 
 <section class="sec" id="cinematic"><div class="wrap">
   <div class="hd rv"><h2><span class="kick">Shot on camera</span>Burhan's <em>work</em></h2><p>Corporate films, reels and my own creative work, <mark>shot, cut and graded</mark> by me.</p></div>
@@ -293,10 +356,6 @@ body.shield main,body.shield header,body.shield section,body.shield #lb,body.shi
   <div class="pr" id="pr"></div>
 </div></section>
 
-<section class="sec" id="about" style="padding-top:0;background:linear-gradient(transparent,var(--bg2))"><div class="wrap ab">
-  <p class="lead rv">I'm a photographer, videographer and AI artist. By day I shoot and edit for a marketing company; <em>the rest of the time I experiment.</em></p>
-  <div class="rv"><p>I like work that feels <mark>cinematic</mark>, whether it starts on a camera or in an AI tool. Real footage, generated shots, motion graphics and sound all meet in the edit.</p><div class="tools" id="tools"></div></div>
-</div></section>
 
 <section class="sec ct" id="contact"><span class="orb" aria-hidden="true"></span><div class="wrap">
   <h2 class="rv">Let's make<br><span>something.</span></h2>
@@ -320,7 +379,7 @@ body.shield main,body.shield header,body.shield section,body.shield #lb,body.shi
 const $=id=>document.getElementById(id);
 const calm=matchMedia('(prefers-reduced-motion: reduce)').matches,fine=matchMedia('(pointer:fine)').matches;
 const lerp=(a,b,t)=>a+(b-a)*t,sst=(a,b,v)=>{const k=Math.min(1,Math.max(0,(v-a)/(b-a)));return k*k*(3-2*k)};
-const OR='#ff5b00',esc=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
+const OR='#9fd3ff',esc=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
 
 /* =====================================================================
    YOUR WORK GOES HERE. For each item: t = title, d = type line,
@@ -451,7 +510,7 @@ $('sv').innerHTML=[['Photography','Portraits, products, events and places, lit a
  .map(([t,d,tg],i)=>`<div class="card rv"><div class="vis"><img src="${['media/wed-18.jpg','media/jci-adipec.jpg','media/ai-lg-smart-living.jpg'][i]}" alt="" loading="lazy"></div><h3>${t}</h3><p>${d}</p><ul>${tg.map(s=>`<li>${s}</li>`).join('')}</ul></div>`).join('');
 $('pr').innerHTML=[['Brief','We talk about the idea, the audience and where it will live.'],['Shoot','Camera, light and sound on location or in studio.'],['Edit','Story, pace, colour grade and captions.'],['AI and motion','Generated shots, graphics and finishing touches.'],['Deliver','Exports sized for every platform you need.']]
  .map(([t,d])=>`<div><h3>${t}</h3><p>${d}</p></div>`).join('');
-$('tools').innerHTML=['Premiere Pro','After Effects','DaVinci Resolve','Photoshop','Lightroom','AI video tools'].map(t=>`<span>${t}</span>`).join('');
+$('skills').innerHTML=[['Pr','Premiere Pro','#2a0a3d','#ea77ff'],['Ae','After Effects','#1f0a3d','#cf96fd'],['DR','DaVinci Resolve','#14181f','#ffb25c'],['Ps','Photoshop','#001e36','#31a8ff'],['Lr','Lightroom','#001e36','#7fc8ff'],['AI','AI video tools','#062033','#9fd3ff']].map(([a,n,bg,c])=>`<li class="sk" style="background:${bg};color:${c}" title="${n}" aria-label="${n}">${a}</li>`).join('');
 const paintAll=()=>document.querySelectorAll('canvas[data-p]').forEach(paint);paintAll();
 let rz;addEventListener('resize',()=>{clearTimeout(rz);rz=setTimeout(paintAll,250)});
 
@@ -467,7 +526,7 @@ if(fine&&!calm)document.querySelectorAll('.tile video').forEach(v=>{const t=v.cl
 
 /* ---------- particles: camera -> name; scatter and fade out completely on scroll ---------- */
 const mouse={x:.5,y:.5,tx:.5,ty:.5},T0=performance.now();
-{const c=$('gl'),x=c.getContext('2d'),T=6.2832,ORS=['#ff5b00','#ff7a1f','#ff9440','#e04800'],BLK=['#121212','#2a2a2a','#121212'],rnd=Math.random;
+{const c=$('gl'),x=c.getContext('2d'),T=6.2832,ORS=['#9fd3ff','#6fb8f5','#c8e6ff','#3d8fd6'],BLK=['#e9edf2','#ffffff','#b8c2cc'],rnd=Math.random;
  const box=(cx,cy,cz,w,h,dp,top)=>{const A=[w*h,w*h,dp*h,dp*h,w*dp,top?0:w*dp],S=A.reduce((a,b)=>a+b);let q=rnd()*S,f=0;while(q>A[f]){q-=A[f];f++}
   const a=rnd()-.5,b=rnd()-.5;const F=[[a*w,b*h,dp/2],[a*w,b*h,-dp/2],[w/2,a*h,b*dp],[-w/2,a*h,b*dp],[a*w,h/2,b*dp],[a*w,-h/2,b*dp]][f];return[cx+F[0],cy+F[1],cz+F[2]]};
  function camPt(){const r=rnd();let p;
