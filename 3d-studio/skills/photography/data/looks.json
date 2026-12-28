@@ -1,0 +1,14 @@
+{
+ "_note": "Colour grades applied after rendering, as ffmpeg filters.",
+ "looks": {
+  "clean":        {"feel": "True colour, small contrast lift.", "vf": "eq=contrast=1.04:saturation=1.03"},
+  "teal-orange":  {"feel": "Warm skin, teal shadows. Blockbuster and travel.", "vf": "colorbalance=rs=-.10:gs=.02:bs=.12:rm=.04:bm=-.04:rh=.10:bh=-.10,eq=contrast=1.08:saturation=1.10"},
+  "cool-tech":    {"feel": "Blue-black shadows, clean whites. Tech and night.", "vf": "colorbalance=rs=-.05:bs=.07:bm=.03,eq=contrast=1.10:saturation=.95"},
+  "warm-film":    {"feel": "Golden, gentle, slightly faded.", "vf": "colorbalance=rs=.03:bs=-.03:rm=.05:bm=-.06:rh=.04:bh=-.08,curves=all='0/0.03 .5/.52 1/.97',eq=saturation=1.05"},
+  "vintage-fade": {"feel": "Lifted blacks, soft colour. Memories.", "vf": "curves=r='0/.08 .5/.55 1/.95':g='0/.06 .5/.51 1/.93':b='0/.10 .5/.47 1/.86',eq=saturation=.82"},
+  "bleach":       {"feel": "Hard contrast, drained colour. War, grit, sport.", "vf": "eq=contrast=1.28:saturation=.45:brightness=-.02"},
+  "noir":         {"feel": "Deep black and white.", "vf": "hue=s=0,eq=contrast=1.25:brightness=-.02"},
+  "pastel":       {"feel": "Light and sweet. Beauty, kids, dessert.", "vf": "curves=all='0/.09 .5/.58 1/.98',eq=saturation=.88"},
+  "neon-night":   {"feel": "Rich colour, inky black.", "vf": "eq=contrast=1.16:saturation=1.30,colorbalance=bs=.06"}
+ }
+}
