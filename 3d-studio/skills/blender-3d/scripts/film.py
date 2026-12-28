@@ -267,13 +267,14 @@ def movie(film, picks, kind, fresh):
 
 
 def grid(rows, path, cell_w):
-    """rows = [(label, [pictures])] -> one labelled picture."""
+    """rows = [(label, [pictures])] -> one picture. label is one line for the row, or a list with one name per picture."""
     from PIL import Image, ImageDraw, ImageFont
     first = Image.open(rows[0][1][0]); ch = round(cell_w * first.height / first.width); n = max(len(r[1]) for r in rows)
     pad, cap = 10, 30; font = ImageFont.truetype(str(FONT), 17)
     im = Image.new("RGB", (pad + n*(cell_w+pad), pad + len(rows)*(ch+cap+pad)), "#0b0e13"); d = ImageDraw.Draw(im)
     for y, (label, pics) in enumerate(rows):
-        top = pad + y*(ch+cap+pad); d.text((pad, top+3), label, font=font, fill="#dfe7ef")
+        top = pad + y*(ch+cap+pad)
+        for x, words in enumerate([label] if isinstance(label, str) else label): d.text((pad + x*(cell_w+pad), top+3), words, font=font, fill="#dfe7ef")
         for x, p in enumerate(pics): im.paste(Image.open(p).convert("RGB").resize((cell_w, ch), Image.LANCZOS), (pad + x*(cell_w+pad), top+cap))
     im.save(path, quality=90); print("Picture:", path)
     return path
@@ -311,7 +312,7 @@ def looks(film, i):
     for name in LIGHTS:
         build(film, {**film["shots"][i], "light": name}); settings(film, MODES["sheet"]); n = round(film.get("fps", 24)*film["shots"][i]["seconds"])
         bpy.context.scene.frame_set((n+1)//2); quiet_render(folder / f"{name}.png"); pics.append((name, folder / f"{name}.png")); print(" ", name, flush=True)
-    for j in range(0, len(pics), 4): rows.append(("      ".join(p[0] for p in pics[j:j+4]), [p[1] for p in pics[j:j+4]]))
+    for j in range(0, len(pics), 4): rows.append(([p[0] for p in pics[j:j+4]], [p[1] for p in pics[j:j+4]]))
     return grid(rows, film["_dir"] / "render" / "looks.jpg", 400)
 
 
