@@ -40,6 +40,15 @@ SHOT_KEYS = {"name", "seconds", "camera", "lens", "mm", "stop", "size", "frame",
 
 
 # ---------------------------------------------------------------- the film file
+def above_floor(q, target, z):
+    """Lift a camera that dipped under the floor to height z and tilt it so it still points where it did."""
+    from mathutils import Matrix, Vector
+    old, new, aim = Vector(q["pos"]), Vector((q["pos"][0], q["pos"][1], z)), Vector(target)
+    tilt = lambda p: math.atan2(aim.z - p.z, max(1e-6, math.hypot(aim.x - p.x, aim.y - p.y)))
+    turn = Matrix.Rotation(tilt(new) - tilt(old), 3, Vector(q["right"]))
+    return {**q, "pos": tuple(new), "up": tuple(turn @ Vector(q["up"])), "back": tuple(turn @ Vector(q["back"]))}
+
+
 def load(path):
     path = pathlib.Path(path).resolve()
     film = json.loads(path.read_text())
@@ -108,6 +117,8 @@ def build(film, shot):
         scene.frame_set(f)
         t = max(0, min(1, (f - 1) / max(1, n - 1)))
         q = cine.pose(r, t, aim(), info["front"], shot["seconds"], shot.get("reverse", False))
+        low = min(low, q["pos"][2])
+        if ground is not None and q["pos"][2] < ground + info["height"] * .04: q = above_floor(q, aim(), ground + info["height"] * .04)
         cam.location = q["pos"]
         rot = Matrix((q["right"], q["up"], q["back"])).transposed().to_quaternion()
         if last and last.dot(rot) < 0: rot.negate()
@@ -119,9 +130,8 @@ def build(film, shot):
             u = max(0, min(1, (t - .3) / .4)); d += (depth(f1()) - d) * u * u * (3 - 2 * u)
         cd.dof.focus_distance = d
         for o, p in ((cam, "location"), (cam, "rotation_quaternion"), (cd, "lens"), (cd.dof, "focus_distance")): o.keyframe_insert(p, frame=f)
-        low = min(low, q["pos"][2])
     if ground is not None and low < ground + 1e-3:
-        r["warn"].append(f"Camera goes {(ground-low)*100:.0f}cm under the floor. Raise \"angle\" or use a longer lens.")
+        r["warn"].append(f"Camera would go {(ground-low)*100:.0f}cm under the floor, so it skims just above it. Raise \"angle\" to change that.")
     if shot.get("light"):
         look = point("center")()
         k.light(shot["light"], look, info["height"], info["front"], shot.get("light_level", 1), shot.get("light_spin", 0))
